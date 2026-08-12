@@ -1,0 +1,25 @@
+{
+  "name": "@autopost/worker",
+  "version": "1.0.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@autopost/db": "workspace:*",
+    "@autopost/providers": "workspace:*",
+    "@autopost/queue": "workspace:*",
+    "@autopost/security": "workspace:*",
+    "@autopost/shared": "workspace:*",
+    "@autopost/storage": "workspace:*",
+    "bullmq": "^5.7.14",
+    "dotenv": "^16.4.5"
+  },
+  "devDependencies": {
+    "tsx": "^4.10.5",
+    "typescript": "^5.4.5"
+  }
+}

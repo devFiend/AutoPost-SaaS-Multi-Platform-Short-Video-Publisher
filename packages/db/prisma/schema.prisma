@@ -1,0 +1,198 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Provider {
+  TIKTOK
+  INSTAGRAM
+  FACEBOOK
+  YOUTUBE
+}
+
+enum ConnectionStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  ERROR
+  DISCONNECTED
+}
+
+enum MediaStatus {
+  UPLOADING
+  PROCESSING
+  READY
+  FAILED
+  EXPIRED
+}
+
+enum PostStatus {
+  DRAFT
+  SCHEDULED
+  PROCESSING
+  PARTIAL
+  PUBLISHED
+  FAILED
+  CANCELLED
+}
+
+enum DestinationStatus {
+  PENDING
+  QUEUED
+  PROCESSING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+enum JobStatus {
+  QUEUED
+  PROCESSING
+  SUCCEEDED
+  RETRYING
+  FAILED
+  CANCELLED
+}
+
+model User {
+  id              String          @id @default(uuid())
+  email           String          @unique
+  passwordHash    String
+  name            String
+  timezone        String          @default("UTC")
+  emailVerifiedAt DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  socialAccounts  SocialAccount[]
+  media           Media[]
+  posts           Post[]
+  auditLogs       AuditLog[]
+}
+
+model SocialAccount {
+  id                    String           @id @default(uuid())
+  userId                String
+  provider              Provider
+  providerAccountId     String
+  displayName           String
+  username              String?
+  accessTokenEncrypted  String
+  refreshTokenEncrypted String?
+  tokenExpiresAt        DateTime?
+  scopes                String[]         @default([])
+  status                ConnectionStatus @default(ACTIVE)
+  createdAt             DateTime         @default(now())
+  updatedAt             DateTime         @updatedAt
+
+  user                  User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  postDestinations      PostDestination[]
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Media {
+  id                  String      @id @default(uuid())
+  userId              String
+  originalFileName    String
+  storageKey          String
+  mimeType            String
+  fileSize            BigInt
+  durationSeconds     Float?
+  width               Int?
+  height              Int?
+  thumbnailStorageKey String?
+  status              MediaStatus @default(UPLOADING)
+  processingError     String?
+  createdAt           DateTime    @default(now())
+  updatedAt           DateTime    @updatedAt
+  expiresAt           DateTime?
+
+  user                User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  posts               Post[]
+
+  @@index([userId])
+}
+
+model Post {
+  id          String            @id @default(uuid())
+  userId      String
+  mediaId     String
+  baseCaption String
+  status      PostStatus        @default(DRAFT)
+  scheduledAt DateTime?
+  timezone    String            @default("UTC")
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  user        User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  media       Media             @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  destinations PostDestination[]
+
+  @@index([userId])
+  @@index([scheduledAt, status])
+}
+
+model PostDestination {
+  id             String            @id @default(uuid())
+  postId         String
+  socialAccountId String
+  platform       Provider
+  caption        String
+  title          String?
+  hashtags       String[]          @default([])
+  status         DestinationStatus @default(PENDING)
+  providerPostId String?
+  providerPostUrl String?
+  errorCode      String?
+  errorMessage   String?
+  publishedAt    DateTime?
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  post           Post              @relation(fields: [postId], references: [id], onDelete: Cascade)
+  socialAccount  SocialAccount     @relation(fields: [socialAccountId], references: [id], onDelete: Restrict)
+  publishingJobs PublishingJob[]
+
+  @@unique([postId, socialAccountId])
+  @@index([postId])
+  @@index([socialAccountId])
+}
+
+model PublishingJob {
+  id                String          @id @default(uuid())
+  postDestinationId String
+  idempotencyKey    String          @unique
+  status            JobStatus       @default(QUEUED)
+  attempts          Int             @default(0)
+  availableAt       DateTime        @default(now())
+  startedAt         DateTime?
+  completedAt       DateTime?
+  lastError         String?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  postDestination   PostDestination @relation(fields: [postDestinationId], references: [id], onDelete: Cascade)
+
+  @@index([postDestinationId])
+  @@index([status, availableAt])
+}
+
+model AuditLog {
+  id         String   @id @default(uuid())
+  userId     String
+  action     String
+  entityType String
+  entityId   String
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

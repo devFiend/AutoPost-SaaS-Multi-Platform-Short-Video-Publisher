@@ -1,0 +1,19 @@
+{
+  "name": "autopost-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build": "npx tsc --build packages/shared packages/db packages/security packages/storage packages/providers packages/queue apps/api apps/worker && pnpm --filter @autopost/web build",
+    "start": "pnpm --parallel run start",
+    "dev": "pnpm --parallel run dev",
+    "db:generate": "npx prisma generate --schema=packages/db/prisma/schema.prisma",
+    "db:push": "npx prisma db push --schema=packages/db/prisma/schema.prisma",
+    "db:studio": "npx prisma studio --schema=packages/db/prisma/schema.prisma",
+    "test": "pnpm --recursive run test",
+    "lint": "pnpm --recursive run lint"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.12",
+    "typescript": "^5.4.5"
+  }
+}
