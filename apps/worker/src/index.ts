@@ -1,4 +1,10 @@
 import dotenv from 'dotenv';
+import path from 'node:path';
+
+dotenv.config();
+dotenv.config({ path: path.resolve(process.cwd(), '../../.env') });
+dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+
 import { Worker } from 'bullmq';
 import { redisConnection, QUEUE_NAMES } from '@autopost/queue';
 import { processMediaJob } from './processors/mediaProcessor.js';
