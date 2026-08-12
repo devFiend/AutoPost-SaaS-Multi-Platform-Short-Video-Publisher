@@ -6,8 +6,8 @@
   "scripts": {
     "build": "tsc",
     "generate": "prisma generate",
-    "push": "prisma db push",
-    "studio": "prisma studio"
+    "push": "dotenv -e ../../.env -- prisma db push",
+    "studio": "dotenv -e ../../.env -- prisma studio"
   },
   "dependencies": {
     "@prisma/client": "^5.14.0"

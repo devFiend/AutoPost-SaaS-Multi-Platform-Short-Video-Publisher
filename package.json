@@ -6,14 +6,15 @@
     "build": "npx tsc --build packages/shared packages/db packages/security packages/storage packages/providers packages/queue apps/api apps/worker && pnpm --filter @autopost/web build",
     "start": "pnpm --parallel run start",
     "dev": "pnpm --parallel run dev",
-    "db:generate": "npx prisma generate --schema=packages/db/prisma/schema.prisma",
-    "db:push": "npx prisma db push --schema=packages/db/prisma/schema.prisma",
-    "db:studio": "npx prisma studio --schema=packages/db/prisma/schema.prisma",
+    "db:generate": "pnpm --filter @autopost/db generate",
+    "db:push": "pnpm --filter @autopost/db push",
+    "db:studio": "pnpm --filter @autopost/db studio",
     "test": "pnpm --recursive run test",
     "lint": "pnpm --recursive run lint"
   },
   "devDependencies": {
     "@types/node": "^20.12.12",
+    "dotenv-cli": "^7.4.2",
     "typescript": "^5.4.5"
   }
 }

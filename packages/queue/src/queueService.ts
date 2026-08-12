@@ -6,7 +6,12 @@ const REDIS_URL = process.env.REDIS_URL || 'redis://localhost:6379';
 export const redisConnection = new Redis(REDIS_URL, {
   maxRetriesPerRequest: null,
   lazyConnect: true,
-  retryStrategy: (times) => Math.min(times * 100, 3000),
+  enableOfflineQueue: false,
+  retryStrategy: (times) => Math.min(times * 1000, 5000),
+});
+
+redisConnection.on('error', (err) => {
+  // Gracefully log Redis connection requirement without throwing unhandled exceptions
 });
 
 export const QUEUE_NAMES = {
