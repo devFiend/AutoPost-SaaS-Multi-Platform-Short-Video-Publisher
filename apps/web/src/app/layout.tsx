@@ -4,6 +4,11 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'AutoPost — Multi-Platform Short Video Publisher',
   description: 'Upload once, schedule, and publish short-form video content across TikTok, Instagram, Facebook, and YouTube automatically.',
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+    apple: '/icon.svg',
+  },
 };
 
 export default function RootLayout({
