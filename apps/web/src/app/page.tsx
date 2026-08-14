@@ -1,6 +1,53 @@
 'use client';
 
 import { useState } from 'react';
+
+// ── Real brand SVG icons ──
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.79a8.18 8.18 0 004.79 1.54V6.88a4.85 4.85 0 01-1.02-.19z"/>
+    </svg>
+  );
+}
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+  );
+}
+
+function FacebookIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+    </svg>
+  );
+}
+
+function YouTubeIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+      <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+    </svg>
+  );
+}
+
+const PLATFORM_ICONS: Record<string, React.FC<{ className?: string }>> = {
+  TikTok: TikTokIcon,
+  Instagram: InstagramIcon,
+  Facebook: FacebookIcon,
+  YouTube: YouTubeIcon,
+};
+
+const PLATFORM_COLORS: Record<string, { icon: string; bg: string; text: string }> = {
+  TikTok:    { icon: '#ff0050', bg: '#fff0f3', text: '#cc0040' },
+  Instagram: { icon: '#e1306c', bg: '#fff0f5', text: '#b02456' },
+  Facebook:  { icon: '#1877f2', bg: '#f0f5ff', text: '#1055c4' },
+  YouTube:   { icon: '#ff0000', bg: '#fff0f0', text: '#cc0000' },
+};
 import Link from 'next/link';
 import {
   Share2,
@@ -230,9 +277,11 @@ export default function LandingPage() {
                       <span className="text-[10px] text-slate-400">{row.date}</span>
                       <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full w-fit ${row.color === 'teal' ? 'bg-teal-50 text-teal-700' : 'bg-amber-50 text-amber-700'}`}>{row.status}</span>
                       <div className="flex space-x-1">
-                        {['#ff0050', '#e1306c', '#1877f2', '#ff0000'].map((c) => (
-                          <span key={c} className="w-2 h-2 rounded-full" style={{ backgroundColor: c }} />
-                        ))}
+                        {(['TikTok','Instagram','Facebook','YouTube'] as const).map((name) => {
+                          const Icon = PLATFORM_ICONS[name];
+                          const cfg = PLATFORM_COLORS[name];
+                          return <Icon key={name} className="w-3 h-3" style={{ color: cfg.icon }} />;
+                        })}
                       </div>
                     </div>
                   ))}
@@ -249,19 +298,23 @@ export default function LandingPage() {
           <p className="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">Publish to all major platforms in one click</p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { name: 'TikTok', color: '#ff0050', bg: '#fff0f3', description: 'Short-form video up to 10 min' },
-              { name: 'Instagram', color: '#e1306c', bg: '#fff0f5', description: 'Reels & Stories support' },
-              { name: 'Facebook', color: '#1877f2', bg: '#f0f5ff', description: 'Pages & Group publishing' },
-              { name: 'YouTube', color: '#ff0000', bg: '#fff0f0', description: 'Shorts auto-captioning' },
-            ].map((p) => (
-              <div key={p.name} className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col items-center text-center space-y-2 hover:border-slate-300 hover:shadow-md hover:shadow-slate-100 transition-all group">
-                <div className="h-12 w-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: p.bg }}>
-                  <span className="h-5 w-5 rounded-full" style={{ backgroundColor: p.color }} />
+              { name: 'TikTok', description: 'Short-form video up to 10 min' },
+              { name: 'Instagram', description: 'Reels & Stories support' },
+              { name: 'Facebook', description: 'Pages & Group publishing' },
+              { name: 'YouTube', description: 'Shorts auto-captioning' },
+            ].map((p) => {
+              const Icon = PLATFORM_ICONS[p.name as keyof typeof PLATFORM_ICONS];
+              const cfg = PLATFORM_COLORS[p.name as keyof typeof PLATFORM_COLORS];
+              return (
+                <div key={p.name} className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col items-center text-center space-y-2 hover:border-slate-300 hover:shadow-md hover:shadow-slate-100 transition-all group">
+                  <div className="h-12 w-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: cfg.bg }}>
+                    <Icon className="h-6 w-6" style={{ color: cfg.icon }} />
+                  </div>
+                  <div className="text-sm font-bold text-slate-900">{p.name}</div>
+                  <div className="text-[11px] text-slate-400 font-medium leading-snug">{p.description}</div>
                 </div>
-                <div className="text-sm font-bold text-slate-900">{p.name}</div>
-                <div className="text-[11px] text-slate-400 font-medium leading-snug">{p.description}</div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -304,12 +357,16 @@ export default function LandingPage() {
                   <div className="h-full bg-gradient-to-r from-teal-600 to-teal-400 rounded-full w-full" />
                 </div>
                 <div className="flex items-center space-x-2 mt-3">
-                  {[{ c: '#ff0050', l: 'TikTok' }, { c: '#e1306c', l: 'Instagram' }, { c: '#1877f2', l: 'Facebook' }, { c: '#ff0000', l: 'YouTube' }].map((p) => (
-                    <div key={p.l} className="flex items-center space-x-1 text-[9px] font-bold px-2 py-1 rounded-full bg-white border border-slate-100">
-                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: p.c }} />
-                      <span className="text-slate-600">{p.l} ✓</span>
-                    </div>
-                  ))}
+                  {(['TikTok','Instagram','Facebook','YouTube'] as const).map((name) => {
+                    const Icon = PLATFORM_ICONS[name];
+                    const cfg = PLATFORM_COLORS[name];
+                    return (
+                      <div key={name} className="flex items-center space-x-1 text-[9px] font-bold px-2 py-1 rounded-full bg-white border border-slate-100">
+                        <Icon className="w-2.5 h-2.5" style={{ color: cfg.icon }} />
+                        <span className="text-slate-600">{name} ✓</span>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -575,12 +632,16 @@ export default function LandingPage() {
               <p className="text-xs text-slate-400 font-medium leading-relaxed max-w-xs">
                 The smarter way to distribute short-form video content across every social platform.
               </p>
-              <div className="flex space-x-3 mt-5">
-                {['TikTok', 'IG', 'FB', 'YT'].map((s) => (
-                  <div key={s} className="h-8 w-8 rounded-xl bg-slate-100 text-slate-500 text-[9px] font-bold flex items-center justify-center hover:bg-slate-200 cursor-pointer transition-colors">
-                    {s}
-                  </div>
-                ))}
+              <div className="flex space-x-2 mt-5">
+                {(['TikTok','Instagram','Facebook','YouTube'] as const).map((name) => {
+                  const Icon = PLATFORM_ICONS[name];
+                  const cfg = PLATFORM_COLORS[name];
+                  return (
+                    <div key={name} className="h-8 w-8 rounded-xl flex items-center justify-center hover:scale-110 cursor-pointer transition-transform" style={{ backgroundColor: cfg.bg }}>
+                      <Icon className="w-4 h-4" style={{ color: cfg.icon }} />
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
