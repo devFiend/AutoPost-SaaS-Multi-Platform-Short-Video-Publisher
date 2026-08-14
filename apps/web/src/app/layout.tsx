@@ -18,7 +18,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
       </head>
-      <body className="bg-[#F5F7FE] text-slate-900 antialiased min-h-screen selection:bg-indigo-500 selection:text-white">
+      <body className="bg-slate-100 text-slate-900 antialiased min-h-screen selection:bg-teal-500 selection:text-white">
         {children}
       </body>
     </html>

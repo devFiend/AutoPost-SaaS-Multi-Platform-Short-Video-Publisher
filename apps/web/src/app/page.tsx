@@ -228,13 +228,13 @@ export default function LandingPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-1">Duration</label>
-                    <select readOnly className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-800 focus:outline-none">
+                    <select className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-800 focus:outline-none">
                       <option>1 Hour</option>
                     </select>
                   </div>
                   <div>
                     <label className="block text-[11px] font-semibold text-slate-700 mb-1">Video Conferencing</label>
-                    <select readOnly className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-800 focus:outline-none">
+                    <select className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-800 focus:outline-none">
                       <option>TikTok &amp; IG Reels</option>
                     </select>
                   </div>
