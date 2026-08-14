@@ -7,907 +7,608 @@ import {
   ArrowRight,
   Video,
   Calendar,
-  ShieldCheck,
   Zap,
   Check,
   ChevronDown,
-  ChevronUp,
   Clock,
-  Bell,
-  Lock,
-  Play,
-  CheckCircle2,
-  Sliders,
+  Shield,
   Globe,
-  CreditCard,
-  MousePointer,
+  BarChart3,
+  Repeat2,
+  Layers,
+  Play,
+  Sparkles,
+  ArrowUpRight,
+  Menu,
   X,
-  Phone,
-  Mic,
-  VideoOff,
-  UserCheck,
 } from 'lucide-react';
 
 export default function LandingPage() {
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const faqs = [
-    {
-      q: 'Do you need an account to use AutoPost?',
-      a: 'An account is quick and free to set up. Once signed in, you can connect your TikTok, Instagram, Facebook, and YouTube channels with official OAuth authorization.',
-    },
-    {
-      q: 'Where do I download the latest version of AutoPost?',
-      a: 'AutoPost is a 100% web-based SaaS platform accessible directly from any browser on desktop, tablet, or mobile devices.',
-    },
-    {
-      q: 'How do I upgrade my subscription plan?',
-      a: 'You can upgrade or switch your plan anytime from your AutoPost dashboard under Account Settings with 1-click billing.',
-    },
-    {
-      q: 'How does automatic failure isolation work?',
-      a: 'If a single social network rate-limits or experiences an API error, AutoPost isolates that failure, allowing all other connected networks to publish on schedule.',
-    },
+    { q: 'How do I connect my social accounts?', a: 'AutoPost uses official OAuth 2.0 flows for every platform. Click "Connect" next to TikTok, Instagram, Facebook, or YouTube and authorize access — we only request publishing permissions, nothing else.' },
+    { q: 'Can I customize captions per platform?', a: 'Yes. You can set a base caption that gets distributed everywhere, then override it per platform. YouTube gets a custom title, TikTok gets its own caption, etc. Hashtags are managed separately.' },
+    { q: 'What happens if a platform goes down or rate-limits me?', a: 'AutoPost isolates failures. If one network rejects a post, all others continue publishing on schedule. Failed destinations are queued for retry with one click.' },
+    { q: 'Is there a free plan?', a: 'Yes — individuals can get started completely free with up to 4 connected accounts. Paid plans unlock advanced scheduling, analytics, and multi-user workspaces.' },
+  ];
+
+  const platforms = [
+    { name: 'TikTok', color: '#ff0050', description: 'Short clips' },
+    { name: 'Instagram', color: '#e1306c', description: 'Reels' },
+    { name: 'Facebook', color: '#1877f2', description: 'Pages' },
+    { name: 'YouTube', color: '#ff0000', description: 'Shorts' },
   ];
 
   return (
-    <div className="min-h-screen bg-[#F5F7FE] text-slate-900 font-sans selection:bg-indigo-600 selection:text-white overflow-x-hidden">
-      {/* ==================== 1. TOP NAVIGATION BAR ==================== */}
-      <header className="sticky top-0 z-50 bg-[#F5F7FE]/90 backdrop-blur-md border-b border-slate-200/50">
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          {/* Brand Logo */}
-          <div className="flex items-center space-x-2.5">
-            <div className="h-9 w-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-600/20">
-              <Share2 className="h-5 w-5" />
-            </div>
-            <span className="text-xl font-bold tracking-tight text-slate-900">
-              AutoPost
-            </span>
-          </div>
+    <div className="min-h-screen bg-white text-slate-900 selection:bg-teal-600 selection:text-white overflow-x-hidden" style={{ fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" }}>
 
-          {/* Center Links (Picktime Navigation) */}
-          <nav className="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
-            <div className="relative group">
-              <button className="flex items-center space-x-1 hover:text-slate-900 transition-colors">
-                <span>Products</span>
-                <ChevronDown className="w-4 h-4 text-slate-400" />
-              </button>
+      {/* ─── NAV ─── */}
+      <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/90 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+          <Link href="/" className="flex items-center space-x-2.5">
+            <div className="h-8 w-8 rounded-xl bg-teal-600 flex items-center justify-center shadow-sm shadow-teal-600/30">
+              <Share2 className="h-4 w-4 text-white" />
             </div>
-            <a href="#features" className="hover:text-slate-900 transition-colors">Solutions</a>
-            <a href="#solutions" className="hover:text-slate-900 transition-colors">Enterprise</a>
-            <a href="#pricing" className="hover:text-slate-900 transition-colors">Pricing</a>
+            <span className="text-base font-extrabold tracking-tight text-slate-900">AutoPost</span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hidden md:flex items-center space-x-1">
+            {[
+              { label: 'Features', href: '#features' },
+              { label: 'How it works', href: '#how' },
+              { label: 'Pricing', href: '#pricing' },
+              { label: 'FAQ', href: '#faq' },
+            ].map((item) => (
+              <a key={item.label} href={item.href} className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-900 rounded-xl hover:bg-slate-50 transition-all">
+                {item.label}
+              </a>
+            ))}
           </nav>
 
-          {/* Right Action Buttons */}
-          <div className="flex items-center space-x-3">
-            <Link
-              href="/login"
-              className="text-sm font-medium text-slate-700 hover:text-slate-900 px-4 py-2 rounded-xl transition-colors bg-white border border-slate-200 shadow-sm"
-            >
+          <div className="hidden md:flex items-center space-x-2">
+            <Link href="/login" className="px-4 py-2 text-sm font-semibold text-slate-700 hover:text-slate-900 rounded-xl hover:bg-slate-50 transition-all">
               Log in
             </Link>
-            <Link
-              href="/register"
-              className="picktime-btn-primary text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md"
-            >
-              Signup
+            <Link href="/register" className="px-4 py-2 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-600/20 transition-all">
+              Get started free
             </Link>
           </div>
-        </div>
-      </header>
 
-      {/* ==================== 2. HERO SECTION ==================== */}
-      <section className="pt-16 pb-24 px-6 max-w-7xl mx-auto text-center relative">
-        {/* Ambient Subtle Gradient Mesh */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -z-10 w-[800px] h-[500px] bg-gradient-to-tr from-blue-100/50 via-indigo-100/40 to-purple-100/50 blur-[120px] rounded-full pointer-events-none" />
-
-        {/* Hero Title */}
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 max-w-4xl mx-auto leading-[1.12]">
-          The better way to <br />
-          <span className="text-slate-900">schedule your short videos</span>
-        </h1>
-
-        {/* Subtitle */}
-        <p className="mt-6 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal leading-relaxed">
-          A fully customizable scheduling experience for creators, businesses, and modern media teams.
-        </p>
-
-        {/* Primary Hero Button */}
-        <div className="mt-8">
-          <Link
-            href="/register"
-            className="picktime-btn-secondary inline-block px-7 py-3 rounded-xl text-sm font-semibold shadow-sm border border-slate-300"
-          >
-            Get started
-          </Link>
-        </div>
-
-        {/* ==================== HERO PERSPECTIVE MOCKUP (Picktime Style) ==================== */}
-        <div className="mt-16 relative max-w-5xl mx-auto">
-          {/* Floating Connecting Icon Badges Radiating Around Central Card */}
-          <div className="hidden md:flex absolute -left-10 top-12 h-11 w-11 rounded-2xl bg-white border border-slate-200/80 shadow-lg items-center justify-center text-indigo-600 animate-float-slow">
-            <Phone className="w-5 h-5" />
-          </div>
-
-          <div className="hidden md:flex absolute -right-10 top-20 h-11 w-11 rounded-2xl bg-white border border-slate-200/80 shadow-lg items-center justify-center text-purple-600 animate-float-reverse">
-            <Video className="w-5 h-5" />
-          </div>
-
-          <div className="hidden md:flex absolute -left-14 bottom-24 h-11 w-11 rounded-2xl bg-white border border-slate-200/80 shadow-lg items-center justify-center text-rose-500 animate-float-reverse">
-            <Bell className="w-5 h-5" />
-          </div>
-
-          <div className="hidden md:flex absolute -right-12 bottom-32 h-11 w-11 rounded-2xl bg-white border border-slate-200/80 shadow-lg items-center justify-center text-blue-600 animate-float-slow">
-            <Clock className="w-5 h-5" />
-          </div>
-
-          <div className="hidden md:flex absolute left-1/4 -top-8 h-10 w-10 rounded-2xl bg-white border border-slate-200/80 shadow-lg items-center justify-center text-emerald-600 animate-float-slow">
-            <Mic className="w-4 h-4" />
-          </div>
-
-          <div className="hidden md:flex absolute right-1/4 -top-8 h-10 w-10 rounded-2xl bg-white border border-slate-200/80 shadow-lg items-center justify-center text-amber-500 animate-float-reverse">
-            <Sliders className="w-4 h-4" />
-          </div>
-
-          {/* Background Layered Card Left: "Who Should Join it?" */}
-          <div className="hidden lg:block absolute left-0 top-12 w-[340px] p-6 rounded-3xl bg-white border border-slate-200/80 shadow-lg text-left -rotate-6 transform transition-transform hover:rotate-0 z-0">
-            <div className="text-xs font-bold text-slate-800 mb-3 flex items-center justify-between">
-              <span>Who Should Join it?</span>
-              <X className="w-3.5 h-3.5 text-slate-400" />
-            </div>
-            <div className="space-y-2 text-xs text-slate-600">
-              <div className="p-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
-                <span>Name or email address</span>
-                <span className="text-[10px] text-slate-400">+ Add</span>
-              </div>
-              <div className="flex items-center space-x-2 pt-2">
-                <div className="h-7 w-7 rounded-full bg-indigo-500 text-white font-bold text-[10px] flex items-center justify-center">JD</div>
-                <div className="h-7 w-7 rounded-full bg-rose-500 text-white font-bold text-[10px] flex items-center justify-center">SC</div>
-                <div className="h-7 w-7 rounded-full bg-emerald-500 text-white font-bold text-[10px] flex items-center justify-center">MA</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Background Layered Card Right: Calendar Slots */}
-          <div className="hidden lg:block absolute right-0 top-16 w-[340px] p-6 rounded-3xl bg-white border border-slate-200/80 shadow-lg text-left rotate-6 transform transition-transform hover:rotate-0 z-0">
-            <div className="text-xs font-bold text-slate-800 mb-3">Available Time Slots</div>
-            <div className="space-y-2 text-xs">
-              <div className="p-2.5 rounded-xl bg-indigo-50 text-indigo-900 font-semibold border border-indigo-100 flex justify-between">
-                <span>Today, 11:45 PM</span>
-                <span className="text-emerald-600 font-bold">Bookable</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 text-slate-700 border border-slate-100 flex justify-between">
-                <span>Tomorrow, 3:45 PM</span>
-                <span className="text-slate-400">Available</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Foreground Central Modal ("New Repeating Availability" / "New Video Schedule") */}
-          <div className="picktime-card max-w-2xl mx-auto p-6 md:p-8 text-left relative z-10 shadow-2xl bg-white border border-slate-200">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
-              <span className="text-sm font-bold text-slate-900">New Video Schedule Availability</span>
-              <button className="h-6 w-6 rounded-md bg-slate-100 text-slate-400 hover:text-slate-600 flex items-center justify-center">
-                <X className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-6">
-              {/* Left Step Sidebar */}
-              <div className="space-y-3 text-xs font-medium text-slate-500 sm:border-r sm:border-slate-100 sm:pr-4">
-                <div className="flex items-center space-x-2 text-indigo-600 font-bold">
-                  <span className="h-5 w-5 rounded-full bg-indigo-100 flex items-center justify-center text-[10px]">1</span>
-                  <span>Details</span>
-                </div>
-                <div className="flex items-center space-x-2 text-slate-400">
-                  <span className="h-5 w-5 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">2</span>
-                  <span>Availability</span>
-                </div>
-                <div className="flex items-center space-x-2 text-slate-400">
-                  <span className="h-5 w-5 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">3</span>
-                  <span>Attendees</span>
-                </div>
-                <div className="flex items-center space-x-2 text-slate-400">
-                  <span className="h-5 w-5 rounded-full bg-slate-100 flex items-center justify-center text-[10px]">4</span>
-                  <span>Notifications</span>
-                </div>
-              </div>
-
-              {/* Right Input Form */}
-              <div className="sm:col-span-3 space-y-4 text-xs">
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">Event Name</label>
-                  <input
-                    type="text"
-                    readOnly
-                    value="Design manager interview | Short Video Post"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-800 focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">Duration</label>
-                    <select className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-800 focus:outline-none">
-                      <option>1 Hour</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-[11px] font-semibold text-slate-700 mb-1">Video Conferencing</label>
-                    <select className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-800 focus:outline-none">
-                      <option>TikTok &amp; IG Reels</option>
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-semibold text-slate-700 mb-1">Additional Information (Optional)</label>
-                  <input
-                    type="text"
-                    readOnly
-                    placeholder="Anything else you want to add about this event?"
-                    className="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/80 font-medium text-slate-400 focus:outline-none"
-                  />
-                </div>
-
-                <div className="pt-2 flex justify-end space-x-2">
-                  <button className="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-semibold text-xs">
-                    Previous
-                  </button>
-                  <button className="px-5 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-md shadow-indigo-600/20">
-                    Next
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 3. BENTO GRID: "With us, scheduling is easy" ==================== */}
-      <section id="features" className="py-24 px-6 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-            With us, scheduling is easy
-          </h2>
-          <p className="text-base md:text-lg text-slate-600">
-            Effortless scheduling for individuals, powerful solutions for fast-growing modern companies.
-          </p>
-        </div>
-
-        {/* 2x2 Bento Grid matching Picktime Image 1 */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {/* Bento Card 1: Connect your calendar (Sky Blue Gradient) */}
-          <div className="picktime-card-hover bento-card-blue p-8 flex flex-col justify-between space-y-8 min-h-[440px]">
-            <div className="space-y-3 text-center">
-              <h3 className="text-2xl font-bold text-slate-900">Connect your calendar</h3>
-              <p className="text-slate-600 text-sm max-w-md mx-auto">
-                We&apos;ll handle all the cross-referencing, so you don&apos;t have to worry about double bookings.
-              </p>
-              <div className="pt-2">
-                <Link href="/pricing" className="picktime-btn-secondary inline-block px-5 py-2 rounded-xl text-xs font-semibold">
-                  See pricing
-                </Link>
-              </div>
-            </div>
-
-            {/* Concentric Orbital Radial Circles SVG */}
-            <div className="relative h-48 flex items-center justify-center">
-              <svg className="absolute w-64 h-64 text-indigo-200/60" viewBox="0 0 200 200">
-                <circle cx="100" cy="100" r="80" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
-                <circle cx="100" cy="100" r="50" fill="none" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 4" />
-              </svg>
-              {/* Central Badge */}
-              <div className="z-10 bg-white border border-slate-200 shadow-md px-5 py-2 rounded-2xl font-extrabold text-xs text-indigo-600">
-                AutoPost
-              </div>
-              {/* Orbiting Platform Badges */}
-              <div className="absolute top-4 left-1/4 bg-white border border-slate-200 p-2 rounded-xl shadow-sm text-xs font-bold text-[#ff0050]">
-                TikTok
-              </div>
-              <div className="absolute top-8 right-1/4 bg-white border border-slate-200 p-2 rounded-xl shadow-sm text-xs font-bold text-[#e1306c]">
-                IG Reels
-              </div>
-              <div className="absolute bottom-6 left-1/3 bg-white border border-slate-200 p-2 rounded-xl shadow-sm text-xs font-bold text-[#ff0000]">
-                YT Shorts
-              </div>
-              <div className="absolute bottom-10 right-1/3 bg-white border border-slate-200 p-2 rounded-xl shadow-sm text-xs font-bold text-[#1877f2]">
-                FB Reels
-              </div>
-            </div>
-          </div>
-
-          {/* Bento Card 2: Notify automatically (Soft Purple Gradient) */}
-          <div className="picktime-card-hover bento-card-purple p-8 flex flex-col justify-between space-y-8 min-h-[440px]">
-            <div className="space-y-3 text-center">
-              <h3 className="text-2xl font-bold text-slate-900">Notify automatically</h3>
-              <p className="text-slate-600 text-sm max-w-md mx-auto">
-                AutoPost automatically reminds your clients and team of upcoming bookings and scheduled posts.
-              </p>
-              <div className="pt-2">
-                <Link href="/register" className="picktime-btn-secondary inline-block px-5 py-2 rounded-xl text-xs font-semibold">
-                  Get started
-                </Link>
-              </div>
-            </div>
-
-            {/* Stacked Reminder Cards */}
-            <div className="space-y-3 relative px-4">
-              <div className="bg-white border border-slate-200/80 p-4 rounded-2xl shadow-sm text-left rotate-[-2deg]">
-                <div className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider mb-1 flex items-center space-x-1">
-                  <Bell className="w-3 h-3" />
-                  <span>Reminder</span>
-                </div>
-                <div className="text-xs font-semibold text-slate-800">
-                  You have a post scheduled on TikTok at 10:00AM
-                </div>
-              </div>
-
-              <div className="bg-white border border-slate-200/80 p-4 rounded-2xl shadow-sm text-left rotate-[2deg] translate-y-[-8px]">
-                <div className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1 flex items-center space-x-1">
-                  <CheckCircle2 className="w-3 h-3" />
-                  <span>Status Update</span>
-                </div>
-                <div className="text-xs font-semibold text-slate-800">
-                  YouTube Shorts published successfully with 100% reach
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bento Card 3: Choose how to meet (Soft Peach Gradient) */}
-          <div className="picktime-card-hover bento-card-peach p-8 flex flex-col justify-between space-y-8 min-h-[440px]">
-            <div className="space-y-3 text-center">
-              <h3 className="text-2xl font-bold text-slate-900">Choose how to publish</h3>
-              <p className="text-slate-600 text-sm max-w-md mx-auto">
-                It could be a video upload, phone reminder, or scheduled queue slot. Total flexibility.
-              </p>
-              <div className="pt-2">
-                <Link href="/register" className="picktime-btn-secondary inline-block px-5 py-2 rounded-xl text-xs font-semibold">
-                  Get started
-                </Link>
-              </div>
-            </div>
-
-            {/* Avatar Connection UI */}
-            <div className="bg-white border border-slate-200 p-6 rounded-2xl shadow-sm flex items-center justify-around">
-              <div className="text-center space-y-1">
-                <div className="h-12 w-12 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center mx-auto text-sm">
-                  JD
-                </div>
-                <div className="text-xs font-bold text-slate-800">Creator</div>
-              </div>
-
-              <div className="h-0.5 w-16 bg-slate-200 relative flex items-center justify-center">
-                <div className="h-2 w-2 rounded-full bg-indigo-600" />
-              </div>
-
-              <div className="text-center space-y-1">
-                <div className="h-12 w-12 rounded-full bg-purple-500 text-white font-bold flex items-center justify-center mx-auto text-sm">
-                  SC
-                </div>
-                <div className="text-xs font-bold text-slate-800">Audience</div>
-              </div>
-            </div>
-          </div>
-
-          {/* Bento Card 4: Set your availability (Soft Indigo Gradient) */}
-          <div className="picktime-card-hover bento-card-indigo p-8 flex flex-col justify-between space-y-8 min-h-[440px]">
-            <div className="space-y-3 text-center">
-              <h3 className="text-2xl font-bold text-slate-900">Set your availability</h3>
-              <p className="text-slate-600 text-sm max-w-md mx-auto">
-                Want to block off weekends? Set up any buffers? We make that easy.
-              </p>
-              <div className="pt-2">
-                <Link href="/pricing" className="picktime-btn-secondary inline-block px-5 py-2 rounded-xl text-xs font-semibold">
-                  See pricing
-                </Link>
-              </div>
-            </div>
-
-            {/* Time Slot Toggle Sliders */}
-            <div className="space-y-3">
-              <div className="bg-white border border-slate-200 p-3.5 rounded-2xl shadow-sm flex items-center justify-between text-xs">
-                <div className="flex items-center space-x-3 font-medium text-slate-800">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                  <span>9:00 am - 6:00 pm</span>
-                </div>
-                <div className="h-5 w-9 rounded-full bg-indigo-600 p-0.5 flex items-center justify-end">
-                  <div className="h-4 w-4 rounded-full bg-white shadow-sm" />
-                </div>
-              </div>
-
-              <div className="bg-white border border-slate-200 p-3.5 rounded-2xl shadow-sm flex items-center justify-between text-xs">
-                <div className="flex items-center space-x-3 font-medium text-slate-800">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                  <span>10:00 am - 7:00 pm</span>
-                </div>
-                <div className="h-5 w-9 rounded-full bg-indigo-600 p-0.5 flex items-center justify-end">
-                  <div className="h-4 w-4 rounded-full bg-white shadow-sm" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 4. STATS SECTION (Picktime Image 2) ==================== */}
-      <section id="solutions" className="py-20 px-6 max-w-7xl mx-auto border-y border-slate-200/80 bg-white">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-          <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              See how businesses <br />
-              grow with AutoPost
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-slate-600 max-w-md font-normal">
-            Learn how teams of all sizes are using us scheduling automation platform to create value.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          <div>
-            <div className="text-5xl font-extrabold text-slate-900 tracking-tight">26%</div>
-            <div className="text-xs text-slate-600 font-medium mt-2 leading-relaxed">
-              increase in website bookings &amp; views
-            </div>
-          </div>
-
-          <div>
-            <div className="text-5xl font-extrabold text-slate-900 tracking-tight">143%</div>
-            <div className="text-xs text-slate-600 font-medium mt-2 leading-relaxed">
-              increase in client outreach
-            </div>
-          </div>
-
-          <div>
-            <div className="text-5xl font-extrabold text-slate-900 tracking-tight">20%</div>
-            <div className="text-xs text-slate-600 font-medium mt-2 leading-relaxed">
-              more sales meetings held
-            </div>
-          </div>
-
-          <div>
-            <div className="text-5xl font-extrabold text-slate-900 tracking-tight">80%</div>
-            <div className="text-xs text-slate-600 font-medium mt-2 leading-relaxed">
-              increase in partner calls
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 5. "Your all-purpose app" BENTO SECTION ==================== */}
-      <section className="py-24 px-6 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Your all-purpose scheduling app
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Tall Card ("Avoid meeting overload") */}
-          <div className="picktime-card p-8 flex flex-col justify-between space-y-8 bento-card-teal">
-            <div className="space-y-3">
-              <h3 className="text-2xl font-bold text-slate-900">Avoid meeting overload</h3>
-              <p className="text-slate-600 text-sm">
-                Only get booked when you want to. Set daily, weekly limits.
-              </p>
-              <div className="pt-2">
-                <Link href="/register" className="picktime-btn-secondary inline-block px-5 py-2 rounded-xl text-xs font-semibold">
-                  Get started
-                </Link>
-              </div>
-            </div>
-
-            {/* Dropdown Select Controls */}
-            <div className="bg-white border border-slate-200 p-5 rounded-2xl shadow-sm space-y-3 text-left">
-              <div className="text-xs font-bold text-slate-900 border-b border-slate-100 pb-2">Notice and buffers</div>
-              <div>
-                <label className="block text-[10px] text-slate-500 font-medium mb-1">Minimum notice</label>
-                <div className="p-2.5 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 flex justify-between">
-                  <span>3 hours</span>
-                  <ChevronDown className="w-4 h-4 text-slate-400" />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 gap-2">
-                <div>
-                  <label className="block text-[10px] text-slate-500 font-medium mb-1">Buffer before event</label>
-                  <div className="p-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 flex justify-between">
-                    <span>30 mins</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-[10px] text-slate-500 font-medium mb-1">Buffer after event</label>
-                  <div className="p-2 rounded-xl border border-slate-200 text-xs font-medium text-slate-800 flex justify-between">
-                    <span>30 mins</span>
-                    <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column Stack (Top & Bottom Cards) */}
-          <div className="lg:col-span-2 space-y-8">
-            {/* Top Right Card ("Reduce no-shows with") */}
-            <div className="picktime-card p-8 bento-card-purple flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-3 max-w-md">
-                <h3 className="text-2xl font-bold text-slate-900">Reduce no-shows with</h3>
-                <p className="text-slate-600 text-sm">
-                  Easily send sms or email reminders about bookings &amp; posts.
-                </p>
-              </div>
-
-              <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm text-left space-y-1 w-full md:w-64">
-                <div className="text-[10px] font-bold text-slate-900">Reminder: Design meeting in 30 m...</div>
-                <div className="text-[10px] text-slate-500">This is a reminder about your upcoming event.</div>
-              </div>
-            </div>
-
-            {/* Bottom Right Card ("Stand out with a custom") */}
-            <div className="picktime-card p-8 bento-card-peach flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-3 max-w-md">
-                <h3 className="text-2xl font-bold text-slate-900">Stand out with a custom</h3>
-                <p className="text-slate-600 text-sm">
-                  Only get booked when you want to. Set daily, weekly limits.
-                </p>
-              </div>
-
-              <div className="bg-white border border-slate-200 p-4 rounded-2xl shadow-sm text-left flex items-center space-x-3 w-full md:w-64">
-                <div className="h-10 w-10 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center text-xs">
-                  RA
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-slate-900">Rick Astley</div>
-                  <div className="text-[10px] font-medium text-slate-500">Dancing lessons</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 6. "... and so much more!" (Picktime Image 3) ==================== */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-center text-slate-900 mb-12">
-          ... and so much more!
-        </h2>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="picktime-card p-6 text-center space-y-3 bg-white">
-            <div className="h-10 w-10 rounded-xl bg-orange-100 text-orange-600 mx-auto flex items-center justify-center">
-              <CreditCard className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm">Accept payments</h4>
-          </div>
-
-          <div className="picktime-card p-6 text-center space-y-3 bg-white">
-            <div className="h-10 w-10 rounded-xl bg-indigo-100 text-indigo-600 mx-auto flex items-center justify-center">
-              <MousePointer className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm">Easy embeds</h4>
-            <p className="text-[11px] text-slate-500">Embed your booking page anywhere with just a few clicks.</p>
-          </div>
-
-          <div className="picktime-card p-6 text-center space-y-3 bg-white">
-            <div className="h-10 w-10 rounded-xl bg-blue-100 text-blue-600 mx-auto flex items-center justify-center">
-              <Globe className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm">65+ language</h4>
-          </div>
-
-          <div className="picktime-card p-6 text-center space-y-3 bg-white">
-            <div className="h-10 w-10 rounded-xl bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-slate-900 text-sm">Privacy first</h4>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 7. PRICING SECTION (Picktime Image 3) ==================== */}
-      <section id="pricing" className="py-24 px-6 max-w-7xl mx-auto border-t border-slate-200/80">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-          <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Simple pricing based <br />
-              on your needs
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-slate-600 max-w-md font-normal">
-            Discover a variety of our advanced features. Unlimited and free for individuals.
-          </p>
-        </div>
-
-        {/* 3 Pricing Cards matching Picktime Image 3 */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1: Individuals */}
-          <div className="picktime-card p-8 bg-white flex flex-col justify-between space-y-8">
-            <div className="space-y-4">
-              <div className="text-sm font-bold text-slate-800">Individuals</div>
-              <div className="text-xs text-slate-500">Starts at</div>
-              <div className="text-4xl font-extrabold text-slate-900">
-                $0 <span className="text-xs text-slate-500 font-normal">per month/user</span>
-              </div>
-              <p className="text-xs text-slate-600">Good for individuals who are just starting out and simply want the essentials.</p>
-              <div className="pt-2">
-                <Link href="/register" className="picktime-btn-secondary w-full py-2.5 rounded-xl text-xs font-semibold text-center block">
-                  Get started
-                </Link>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-700">
-                <div className="font-bold text-slate-900">Free, forever</div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>1 user</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Unlimited calendars</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Unlimited event types</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Workflows</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Integrate with your favorite apps</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Accept payments via Stripe</span></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 2: Teams (Highlighted Gradient Card with Top Black Badge) */}
-          <div className="picktime-card p-8 bg-gradient-to-b from-indigo-50/80 to-white border-2 border-indigo-500 flex flex-col justify-between space-y-8 relative shadow-xl shadow-indigo-100">
-            <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900 text-white text-[10px] font-bold uppercase tracking-wider shadow-sm">
-              30 days free trial
-            </div>
-
-            <div className="space-y-4 pt-2">
-              <div className="text-sm font-bold text-indigo-950">Teams</div>
-              <div className="text-xs text-slate-500">Starts at</div>
-              <div className="text-4xl font-extrabold text-slate-900">
-                $12 <span className="text-xs text-slate-500 font-normal">per month/user</span>
-              </div>
-              <p className="text-xs text-slate-600">Highly recommended for small teams who seek to upgrade their time &amp; perform.</p>
-              <div className="pt-2">
-                <Link href="/register" className="picktime-btn-primary w-full py-2.5 rounded-xl text-xs font-semibold text-center block shadow-md">
-                  Get started
-                </Link>
-              </div>
-
-              <div className="pt-4 border-t border-indigo-100 space-y-2.5 text-xs text-slate-700">
-                <div className="font-bold text-slate-900">Free plan features, plus:</div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>1 team</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Schedule meetings as a team</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Round-Robin, Fixed Round-Robin</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Collective Events</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Advanced Routing Forms</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Team Workflows</span></div>
-              </div>
-            </div>
-          </div>
-
-          {/* Card 3: Enterprise */}
-          <div className="picktime-card p-8 bg-white flex flex-col justify-between space-y-8">
-            <div className="space-y-4">
-              <div className="text-sm font-bold text-slate-800">Enterprise</div>
-              <div className="text-xs text-slate-500">Starts at</div>
-              <div className="text-4xl font-extrabold text-slate-900">
-                $15k <span className="text-xs text-slate-500 font-normal">per year</span>
-              </div>
-              <p className="text-xs text-slate-600">Robust scheduling for larger teams looking to have more control, privacy &amp; security.</p>
-              <div className="pt-2">
-                <Link href="/register" className="picktime-btn-secondary w-full py-2.5 rounded-xl text-xs font-semibold text-center block">
-                  Contact us
-                </Link>
-              </div>
-
-              <div className="pt-4 border-t border-slate-100 space-y-2.5 text-xs text-slate-700">
-                <div className="font-bold text-slate-900">Organization plan features, plus:</div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>1 parent team and unlimited sub-teams</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Organization workflows</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Insights - analyze your booking data</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>Active directory sync</span></div>
-                <div className="flex items-center space-x-2"><Check className="w-4 h-4 text-indigo-600" /><span>24/7 Email, Chat and Phone support</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Monochrome Logo Bar (Picktime Style) */}
-        <div className="mt-16 pt-10 border-t border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-medium text-slate-500">
-          <span>Trusted by fast-growing companies around the world</span>
-          <div className="flex flex-wrap items-center justify-center gap-8 font-black text-slate-400 text-sm tracking-wider uppercase">
-            <span>Rakuten</span>
-            <span>L&apos;ORÉAL</span>
-            <span>airbnb</span>
-            <span>MERCURY</span>
-            <span>WWF</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 8. TESTIMONIALS SECTION (Picktime Image 3) ==================== */}
-      <section id="testimonials" className="py-24 px-6 max-w-7xl mx-auto border-t border-slate-200/80">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16">
-          <div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              See why our users <br />
-              loves Picktime?
-            </h2>
-          </div>
-          <p className="text-sm sm:text-base text-slate-600 max-w-md font-normal">
-            Our users are our best ambassadors. Discover why we&apos;re the top choice for scheduling meetings.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Main Quote Card */}
-          <div className="md:col-span-2 picktime-card p-8 bg-white flex flex-col justify-between space-y-6">
-            <p className="text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
-              &quot;More elegant than Calendly, more open than SavvyCal, Picktime works and it feels just right.&quot;
-            </p>
-            <div className="flex items-center space-x-3 pt-4 border-t border-slate-100">
-              <div className="h-10 w-10 rounded-full bg-indigo-500 text-white font-bold flex items-center justify-center text-xs">
-                JJ
-              </div>
-              <div>
-                <div className="text-xs font-bold text-slate-900">James Jennings</div>
-                <div className="text-[11px] text-slate-500">Marketing Manager</div>
-              </div>
-            </div>
-          </div>
-
-          {/* User Avatar Cards */}
-          <div className="space-y-6">
-            <div className="picktime-card p-6 bg-white flex items-center space-x-3">
-              <div className="h-10 w-10 rounded-full bg-purple-500 text-white font-bold flex items-center justify-center text-xs">
-                KD
-              </div>
-              <div>
-                <div className="text-xs font-bold text-slate-900">Kent C. Dodds</div>
-                <div className="text-[11px] text-slate-500">CEO of EpicWeb</div>
-              </div>
-            </div>
-
-            <div className="picktime-card p-6 bg-white flex items-center space-x-3">
-              <div className="h-10 w-10 rounded-full bg-emerald-500 text-white font-bold flex items-center justify-center text-xs">
-                AM
-              </div>
-              <div>
-                <div className="text-xs font-bold text-slate-900">Aria Minaei</div>
-                <div className="text-[11px] text-slate-500">CEO, Theatre.JS</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ==================== 9. FAQ ACCORDION SECTION (Picktime Image 4) ==================== */}
-      <section id="faq" className="py-24 px-6 max-w-3xl mx-auto">
-        <div className="text-center mb-16 space-y-3">
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Frequently asked questions
-          </h2>
-          <p className="text-sm md:text-base text-slate-600">
-            Find questions and answers related to the schedule meeting, pricing, updates, and support.
-          </p>
-        </div>
-
-        <div className="space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openFaq === index;
-            return (
-              <div
-                key={index}
-                className={`picktime-card overflow-hidden transition-all ${
-                  isOpen ? 'bento-card-blue border-indigo-200' : 'bg-white'
-                }`}
-              >
-                <button
-                  onClick={() => setOpenFaq(isOpen ? null : index)}
-                  className="w-full p-6 text-left flex items-center justify-between space-x-4 focus:outline-none"
-                >
-                  <span className="text-sm font-bold text-slate-900">{faq.q}</span>
-                  <span className="text-slate-400 font-bold text-base">
-                    {isOpen ? '−' : '+'}
-                  </span>
-                </button>
-                {isOpen && (
-                  <div className="px-6 pb-6 text-xs text-slate-600 leading-relaxed border-t border-slate-100 pt-4">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="mt-8 text-center">
-          <button className="picktime-btn-secondary px-6 py-2.5 rounded-xl text-xs font-semibold">
-            View all FAQs
+          {/* Mobile menu toggle */}
+          <button className="md:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-50" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
-      </section>
 
-      {/* ==================== 10. FOOTER BANNER & NAVIGATION (Picktime Image 4) ==================== */}
-      <footer className="pt-20 pb-12 px-6 max-w-7xl mx-auto border-t border-slate-200/80">
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 mb-16">
-          <div className="space-y-2 max-w-xl">
-            <h2 className="text-4xl font-extrabold text-slate-900 tracking-tight">
-              Smarter, simpler <br />
-              scheduling
-            </h2>
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-slate-100 bg-white px-6 py-4 space-y-1">
+            {['Features', 'How it works', 'Pricing', 'FAQ'].map((item) => (
+              <a key={item} href={`#${item.toLowerCase().replace(' ', '-')}`} className="block px-4 py-2.5 text-sm font-semibold text-slate-700 rounded-xl hover:bg-slate-50" onClick={() => setMobileMenuOpen(false)}>
+                {item}
+              </a>
+            ))}
+            <div className="flex space-x-2 pt-2 border-t border-slate-100 mt-2">
+              <Link href="/login" className="flex-1 text-center px-4 py-2.5 text-sm font-semibold text-slate-700 border border-slate-200 rounded-xl hover:bg-slate-50">Log in</Link>
+              <Link href="/register" className="flex-1 text-center px-4 py-2.5 text-sm font-bold text-white bg-teal-600 rounded-xl">Get started</Link>
+            </div>
           </div>
-          <div className="space-y-2">
-            <p className="text-xs text-slate-600 max-w-xs leading-relaxed">
-              A fully customisable scheduling experience for individuals, businesses.
-            </p>
-            <div className="flex items-center space-x-3 pt-2">
-              <Link href="/login" className="picktime-btn-secondary px-5 py-2.5 rounded-xl text-xs font-semibold">
-                Log in
-              </Link>
-              <Link href="/register" className="picktime-btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">
-                Signup
-              </Link>
+        )}
+      </header>
+
+      {/* ─── HERO ─── */}
+      <section className="relative pt-24 pb-20 px-6 overflow-hidden">
+        {/* Background grid */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#f1f5f9_1px,transparent_1px),linear-gradient(to_bottom,#f1f5f9_1px,transparent_1px)] bg-[size:56px_56px] opacity-60 pointer-events-none" />
+        {/* Teal radial glow */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-radial from-teal-100/70 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative max-w-4xl mx-auto text-center">
+          {/* Badge */}
+          <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-teal-200 bg-teal-50 text-teal-700 text-xs font-bold mb-8 shadow-sm">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Multi-platform publishing made effortless</span>
+          </div>
+
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 leading-[1.06] mb-6">
+            Upload once.{' '}
+            <span className="relative">
+              <span className="relative z-10 text-teal-600">Publish everywhere.</span>
+              <span className="absolute bottom-1 left-0 right-0 h-3 bg-teal-100 rounded-sm -z-0 opacity-60" />
+            </span>
+          </h1>
+
+          <p className="text-lg sm:text-xl text-slate-500 font-medium max-w-2xl mx-auto leading-relaxed mb-10">
+            AutoPost distributes your short-form videos to TikTok, Instagram, Facebook & YouTube simultaneously — with custom captions, smart scheduling, and automatic retries.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Link href="/register" className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 py-3.5 rounded-2xl text-base font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-lg shadow-teal-600/25 transition-all hover:-translate-y-0.5">
+              <span>Start for free</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link href="/login" className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 px-8 py-3.5 rounded-2xl text-base font-semibold text-slate-700 bg-white border border-slate-200 hover:border-slate-300 hover:bg-slate-50 shadow-sm transition-all">
+              <Play className="w-4 h-4 text-teal-600" />
+              <span>See a demo</span>
+            </Link>
+          </div>
+
+          <p className="mt-5 text-xs text-slate-400 font-medium">No credit card required · Free forever plan available</p>
+        </div>
+
+        {/* ── Dashboard Preview Mockup ── */}
+        <div className="relative max-w-5xl mx-auto mt-16">
+          {/* Glow behind card */}
+          <div className="absolute -inset-4 bg-gradient-to-b from-teal-600/10 to-transparent rounded-3xl blur-2xl pointer-events-none" />
+
+          <div className="relative bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-900/10 overflow-hidden">
+            {/* Fake browser chrome */}
+            <div className="flex items-center space-x-1.5 px-4 py-3 border-b border-slate-100 bg-slate-50">
+              <div className="h-3 w-3 rounded-full bg-rose-400" />
+              <div className="h-3 w-3 rounded-full bg-amber-400" />
+              <div className="h-3 w-3 rounded-full bg-emerald-400" />
+              <div className="mx-auto flex items-center space-x-2 px-3 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-medium text-slate-500">
+                <div className="w-2 h-2 rounded-full bg-teal-500" />
+                <span>app.autopost.io/dashboard</span>
+              </div>
+            </div>
+
+            {/* Fake Dashboard UI */}
+            <div className="flex h-[340px] bg-slate-100">
+              {/* Sidebar */}
+              <div className="w-[180px] bg-white border-r border-slate-100 p-4 flex flex-col justify-between flex-shrink-0">
+                <div className="space-y-1">
+                  <div className="flex items-center space-x-2 px-3 py-2 rounded-xl bg-teal-50 border border-teal-100">
+                    <div className="w-3.5 h-3.5 rounded bg-teal-600" />
+                    <span className="text-[11px] font-bold text-teal-700">Dashboard</span>
+                  </div>
+                  {['Create Post', 'Accounts', 'History'].map((item) => (
+                    <div key={item} className="flex items-center space-x-2 px-3 py-2 rounded-xl hover:bg-slate-50">
+                      <div className="w-3.5 h-3.5 rounded bg-slate-200" />
+                      <span className="text-[11px] font-semibold text-slate-500">{item}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="flex items-center space-x-2 p-2 rounded-xl bg-slate-50">
+                  <div className="w-6 h-6 rounded-full bg-teal-100 flex items-center justify-center">
+                    <span className="text-[8px] font-bold text-teal-700">YA</span>
+                  </div>
+                  <div>
+                    <div className="text-[9px] font-bold text-slate-800">Young Alaska</div>
+                    <div className="text-[8px] text-slate-400">Creator</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Main Content */}
+              <div className="flex-1 p-5 overflow-hidden">
+                {/* Teal Hero Banner */}
+                <div className="rounded-xl bg-gradient-to-r from-teal-700 to-teal-500 p-4 mb-4 flex items-center justify-between">
+                  <div>
+                    <div className="text-[10px] text-teal-200 font-medium">Total Published</div>
+                    <div className="text-2xl font-extrabold text-white">47 Posts</div>
+                    <div className="text-[10px] text-teal-300 font-medium mt-0.5">92% success rate</div>
+                  </div>
+                  <div className="flex space-x-1.5">
+                    {['Add Post', 'Export'].map((btn) => (
+                      <div key={btn} className="px-2.5 py-1 rounded-lg bg-white/15 text-white text-[10px] font-bold border border-white/20">{btn}</div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Stats row */}
+                <div className="grid grid-cols-3 gap-3 mb-4">
+                  {[
+                    { label: 'Networks', val: '4', trend: '+16%', up: true },
+                    { label: 'Scheduled', val: '2', trend: '-8%', up: false },
+                    { label: 'Published', val: '11', trend: '+35%', up: true },
+                  ].map((stat) => (
+                    <div key={stat.label} className="bg-white rounded-xl border border-slate-100 p-3">
+                      <div className="text-[10px] font-bold text-teal-600 uppercase tracking-wider">{stat.label}</div>
+                      <div className="flex items-baseline space-x-1 mt-1">
+                        <span className="text-base font-extrabold text-slate-900">{stat.val}</span>
+                        <span className={`text-[9px] font-bold ${stat.up ? 'text-teal-600' : 'text-rose-500'}`}>{stat.trend}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Activity table */}
+                <div className="bg-white rounded-xl border border-slate-100 overflow-hidden">
+                  <div className="grid grid-cols-4 px-3 py-2 border-b border-slate-50 text-[9px] font-bold text-slate-400 uppercase tracking-wider">
+                    <span>POST</span><span>DATE</span><span>STATUS</span><span>PLATFORMS</span>
+                  </div>
+                  {[
+                    { name: 'Gameplay clutch #efootball', date: 'Aug 14', status: 'Published', color: 'teal' },
+                    { name: 'Top 5 creator tips #viral', date: 'Aug 13', status: 'Partial', color: 'amber' },
+                  ].map((row) => (
+                    <div key={row.name} className="grid grid-cols-4 px-3 py-2.5 items-center border-b border-slate-50 last:border-0">
+                      <span className="text-[10px] font-semibold text-slate-700 truncate pr-2">{row.name}</span>
+                      <span className="text-[10px] text-slate-400">{row.date}</span>
+                      <span className={`text-[9px] font-bold px-2 py-0.5 rounded-full w-fit ${row.color === 'teal' ? 'bg-teal-50 text-teal-700' : 'bg-amber-50 text-amber-700'}`}>{row.status}</span>
+                      <div className="flex space-x-1">
+                        {['#ff0050', '#e1306c', '#1877f2', '#ff0000'].map((c) => (
+                          <span key={c} className="w-2 h-2 rounded-full" style={{ backgroundColor: c }} />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* Footer Navigation Columns */}
-        <div className="pt-12 border-t border-slate-200/80 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-8 text-xs font-medium text-slate-600">
-          <div>
-            <div className="font-bold text-slate-900 mb-3">Solutions</div>
-            <ul className="space-y-2">
-              <li><a href="#" className="hover:text-indigo-600">Individuals</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Teams</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Enterprise</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div className="font-bold text-slate-900 mb-3">Use cases</div>
-            <ul className="space-y-2">
-              <li><a href="#" className="hover:text-indigo-600">Short Video Queue</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Multi-Channel</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Reels Schedule</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div className="font-bold text-slate-900 mb-3">Resources</div>
-            <ul className="space-y-2">
-              <li><a href="#" className="hover:text-indigo-600">Blog</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Help Center</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Developers</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div className="font-bold text-slate-900 mb-3">Company</div>
-            <ul className="space-y-2">
-              <li><a href="#" className="hover:text-indigo-600">About Us</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Careers</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Contact</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div className="font-bold text-slate-900 mb-3">Download</div>
-            <ul className="space-y-2">
-              <li><a href="#" className="hover:text-indigo-600">Desktop</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Mobile</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <div className="font-bold text-slate-900 mb-3">Support</div>
-            <ul className="space-y-2">
-              <li><a href="#" className="hover:text-indigo-600">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-indigo-600">Terms of Service</a></li>
-            </ul>
+      {/* ─── PLATFORM LOGOS BAR ─── */}
+      <section className="py-14 px-6 border-y border-slate-100 bg-slate-50">
+        <div className="max-w-5xl mx-auto">
+          <p className="text-center text-xs font-bold text-slate-400 uppercase tracking-widest mb-8">Publish to all major platforms in one click</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { name: 'TikTok', color: '#ff0050', bg: '#fff0f3', description: 'Short-form video up to 10 min' },
+              { name: 'Instagram', color: '#e1306c', bg: '#fff0f5', description: 'Reels & Stories support' },
+              { name: 'Facebook', color: '#1877f2', bg: '#f0f5ff', description: 'Pages & Group publishing' },
+              { name: 'YouTube', color: '#ff0000', bg: '#fff0f0', description: 'Shorts auto-captioning' },
+            ].map((p) => (
+              <div key={p.name} className="bg-white border border-slate-200 rounded-2xl p-5 flex flex-col items-center text-center space-y-2 hover:border-slate-300 hover:shadow-md hover:shadow-slate-100 transition-all group">
+                <div className="h-12 w-12 rounded-2xl flex items-center justify-center" style={{ backgroundColor: p.bg }}>
+                  <span className="h-5 w-5 rounded-full" style={{ backgroundColor: p.color }} />
+                </div>
+                <div className="text-sm font-bold text-slate-900">{p.name}</div>
+                <div className="text-[11px] text-slate-400 font-medium leading-snug">{p.description}</div>
+              </div>
+            ))}
           </div>
         </div>
+      </section>
 
-        <div className="mt-12 pt-6 border-t border-slate-200/60 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500">
-          <span>Copyright © 2026 AutoPost, Inc. All rights reserved.</span>
-          <div className="flex space-x-4 mt-2 sm:mt-0">
-            <a href="#" className="hover:text-slate-800">Your Privacy Choices</a>
-            <a href="#" className="hover:text-slate-800">Cookie Preferences</a>
+      {/* ─── FEATURES BENTO GRID ─── */}
+      <section id="features" className="py-24 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-xs font-bold text-teal-600 uppercase tracking-widest mb-3">Why AutoPost</p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
+              Everything you need to<br />grow across every platform
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {/* Large left card */}
+            <div className="md:col-span-2 bg-white border border-slate-200 rounded-3xl p-8 hover:border-teal-200 hover:shadow-lg hover:shadow-teal-50 transition-all group">
+              <div className="h-11 w-11 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center mb-5">
+                <Zap className="w-5 h-5 text-teal-600" />
+              </div>
+              <h3 className="text-xl font-extrabold text-slate-900 mb-2">One upload, all platforms</h3>
+              <p className="text-sm text-slate-500 font-medium leading-relaxed mb-6">
+                Select your video once. AutoPost handles the encoding, metadata, and API calls for every destination simultaneously — not sequentially.
+              </p>
+              {/* Mini visual */}
+              <div className="rounded-xl bg-slate-50 border border-slate-100 p-4">
+                <div className="flex items-center space-x-3 mb-3">
+                  <div className="h-10 w-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center">
+                    <Video className="w-5 h-5 text-teal-600" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-bold text-slate-800">gameplay_clip_final.mp4</div>
+                    <div className="text-[10px] text-slate-400 font-medium">48.2 MB · Uploading to 4 destinations…</div>
+                  </div>
+                  <div className="ml-auto">
+                    <div className="text-xs font-bold text-teal-600">100%</div>
+                  </div>
+                </div>
+                <div className="h-1.5 rounded-full bg-slate-200 overflow-hidden">
+                  <div className="h-full bg-gradient-to-r from-teal-600 to-teal-400 rounded-full w-full" />
+                </div>
+                <div className="flex items-center space-x-2 mt-3">
+                  {[{ c: '#ff0050', l: 'TikTok' }, { c: '#e1306c', l: 'Instagram' }, { c: '#1877f2', l: 'Facebook' }, { c: '#ff0000', l: 'YouTube' }].map((p) => (
+                    <div key={p.l} className="flex items-center space-x-1 text-[9px] font-bold px-2 py-1 rounded-full bg-white border border-slate-100">
+                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: p.c }} />
+                      <span className="text-slate-600">{p.l} ✓</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right top card */}
+            <div className="bg-white border border-slate-200 rounded-3xl p-8 hover:border-teal-200 hover:shadow-lg hover:shadow-teal-50 transition-all">
+              <div className="h-11 w-11 rounded-2xl bg-purple-50 border border-purple-100 flex items-center justify-center mb-5">
+                <Layers className="w-5 h-5 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-extrabold text-slate-900 mb-2">Per-platform captions</h3>
+              <p className="text-sm text-slate-500 font-medium leading-relaxed">
+                Set a base caption and override it for any platform. YouTube gets a title, TikTok gets trending hashtags, Instagram gets emojis.
+              </p>
+            </div>
+
+            {/* Bottom left */}
+            <div className="bg-white border border-slate-200 rounded-3xl p-8 hover:border-teal-200 hover:shadow-lg hover:shadow-teal-50 transition-all">
+              <div className="h-11 w-11 rounded-2xl bg-amber-50 border border-amber-100 flex items-center justify-center mb-5">
+                <Calendar className="w-5 h-5 text-amber-600" />
+              </div>
+              <h3 className="text-xl font-extrabold text-slate-900 mb-2">Smart scheduling</h3>
+              <p className="text-sm text-slate-500 font-medium leading-relaxed">
+                Pick any date and time, set your timezone. AutoPost delivers exactly when you want — even at 3 AM.
+              </p>
+            </div>
+
+            {/* Bottom middle */}
+            <div className="bg-white border border-slate-200 rounded-3xl p-8 hover:border-teal-200 hover:shadow-lg hover:shadow-teal-50 transition-all">
+              <div className="h-11 w-11 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center mb-5">
+                <Repeat2 className="w-5 h-5 text-rose-600" />
+              </div>
+              <h3 className="text-xl font-extrabold text-slate-900 mb-2">Automatic retry</h3>
+              <p className="text-sm text-slate-500 font-medium leading-relaxed">
+                API failure? Rate limit? AutoPost isolates the error and retries automatically — or lets you trigger it manually.
+              </p>
+            </div>
+
+            {/* Bottom right */}
+            <div className="bg-gradient-to-br from-teal-600 to-teal-700 rounded-3xl p-8 text-white relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
+              <div className="h-11 w-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center mb-5">
+                <Shield className="w-5 h-5 text-white" />
+              </div>
+              <h3 className="text-xl font-extrabold text-white mb-2">Official OAuth only</h3>
+              <p className="text-sm text-teal-200 font-medium leading-relaxed">
+                We never store your passwords. Every platform connection uses official OAuth 2.0 — revocable at any time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── HOW IT WORKS ─── */}
+      <section id="how" className="py-24 px-6 bg-slate-50 border-y border-slate-100">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-xs font-bold text-teal-600 uppercase tracking-widest mb-3">Simple workflow</p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              From upload to everywhere<br />in 3 steps
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+            {/* Connector line */}
+            <div className="hidden md:block absolute top-10 left-1/4 right-1/4 h-px bg-gradient-to-r from-teal-200 to-teal-200" style={{ left: '16.67%', right: '16.67%' }} />
+
+            {[
+              { step: '01', icon: Video, title: 'Upload your video', desc: 'Drop your vertical video. We support MP4, MOV, and WEBM up to 500 MB. Upload once, use everywhere.', color: 'teal' },
+              { step: '02', icon: Sparkles, title: 'Compose & customize', desc: 'Write your base caption, add hashtags, then override per platform. Preview exactly how each post will look.', color: 'purple' },
+              { step: '03', icon: Zap, title: 'Publish or schedule', desc: 'Hit publish now or pick any future date and time. We handle the API calls, retries, and delivery confirmations.', color: 'amber' },
+            ].map((item, i) => {
+              const Icon = item.icon;
+              const colors: Record<string, string> = { teal: 'bg-teal-50 border-teal-100 text-teal-600', purple: 'bg-purple-50 border-purple-100 text-purple-600', amber: 'bg-amber-50 border-amber-100 text-amber-600' };
+              return (
+                <div key={i} className="relative flex flex-col items-center text-center space-y-4">
+                  <div className={`h-20 w-20 rounded-3xl border-2 flex items-center justify-center ${colors[item.color]}`}>
+                    <Icon className="w-8 h-8" />
+                  </div>
+                  <div className="text-[11px] font-extrabold text-slate-300 tracking-widest uppercase">{item.step}</div>
+                  <h3 className="text-lg font-extrabold text-slate-900">{item.title}</h3>
+                  <p className="text-sm text-slate-500 font-medium leading-relaxed max-w-xs">{item.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PRICING ─── */}
+      <section id="pricing" className="py-24 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <p className="text-xs font-bold text-teal-600 uppercase tracking-widest mb-3">Pricing</p>
+            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+              Simple, transparent pricing
+            </h2>
+            <p className="mt-4 text-base text-slate-500 font-medium">Start free. Scale when you need to.</p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[
+              {
+                name: 'Free',
+                price: '$0',
+                period: 'forever',
+                desc: 'Perfect for solo creators getting started.',
+                cta: 'Get started free',
+                ctaStyle: 'border border-slate-200 bg-white hover:bg-slate-50 text-slate-800',
+                features: ['4 connected accounts', '10 posts per month', 'Basic scheduling', 'Manual retry on failures'],
+                highlight: false,
+              },
+              {
+                name: 'Pro',
+                price: '$12',
+                period: 'per month',
+                desc: 'For creators serious about growth.',
+                cta: 'Start 30-day trial',
+                ctaStyle: 'bg-teal-600 hover:bg-teal-700 text-white shadow-lg shadow-teal-600/20',
+                features: ['Unlimited accounts', 'Unlimited posts', 'Smart queue scheduling', 'Automatic retries', 'Analytics dashboard', 'Priority support'],
+                highlight: true,
+              },
+              {
+                name: 'Team',
+                price: '$15k',
+                period: 'per year',
+                desc: 'For media agencies and large teams.',
+                cta: 'Contact sales',
+                ctaStyle: 'border border-slate-200 bg-white hover:bg-slate-50 text-slate-800',
+                features: ['Everything in Pro', 'Multiple workspaces', 'Team member access', 'SSO & admin controls', 'SLA guarantee', 'Dedicated CSM'],
+                highlight: false,
+              },
+            ].map((plan) => (
+              <div
+                key={plan.name}
+                className={`relative rounded-3xl p-8 flex flex-col ${
+                  plan.highlight
+                    ? 'bg-teal-600 text-white border-2 border-teal-500 shadow-2xl shadow-teal-600/20'
+                    : 'bg-white border border-slate-200 hover:border-slate-300'
+                } transition-all`}
+              >
+                {plan.highlight && (
+                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-teal-800 text-teal-100 text-[10px] font-extrabold uppercase tracking-widest shadow-sm">
+                    Most popular
+                  </div>
+                )}
+                <div className={`text-sm font-extrabold mb-1 ${plan.highlight ? 'text-teal-200' : 'text-slate-500'}`}>{plan.name}</div>
+                <div className="flex items-baseline space-x-1 mb-1">
+                  <span className={`text-4xl font-extrabold ${plan.highlight ? 'text-white' : 'text-slate-900'}`}>{plan.price}</span>
+                  <span className={`text-xs font-medium ${plan.highlight ? 'text-teal-300' : 'text-slate-400'}`}>/ {plan.period}</span>
+                </div>
+                <p className={`text-xs font-medium mb-6 ${plan.highlight ? 'text-teal-200' : 'text-slate-500'}`}>{plan.desc}</p>
+                <Link href="/register" className={`w-full text-center py-3 rounded-2xl text-sm font-bold mb-8 transition-all ${plan.ctaStyle}`}>
+                  {plan.cta}
+                </Link>
+                <ul className="space-y-3 flex-1">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-center space-x-2.5">
+                      <div className={`w-4 h-4 rounded-full flex items-center justify-center flex-shrink-0 ${plan.highlight ? 'bg-white/20' : 'bg-teal-50 border border-teal-100'}`}>
+                        <Check className={`w-2.5 h-2.5 ${plan.highlight ? 'text-white' : 'text-teal-600'}`} />
+                      </div>
+                      <span className={`text-xs font-medium ${plan.highlight ? 'text-teal-100' : 'text-slate-600'}`}>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── STATS BANNER ─── */}
+      <section className="py-20 px-6 bg-slate-900">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {[
+              { val: '4', label: 'Platforms supported' },
+              { val: '1M+', label: 'Videos published' },
+              { val: '99.9%', label: 'Uptime SLA' },
+              { val: '<3s', label: 'Average publish time' },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <div className="text-4xl font-extrabold text-white mb-1">{stat.val}</div>
+                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FAQ ─── */}
+      <section id="faq" className="py-24 px-6">
+        <div className="max-w-2xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-xs font-bold text-teal-600 uppercase tracking-widest mb-3">FAQ</p>
+            <h2 className="text-4xl font-extrabold tracking-tight text-slate-900">Common questions</h2>
+          </div>
+          <div className="space-y-3">
+            {faqs.map((faq, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div key={i} className={`border rounded-2xl overflow-hidden transition-all ${isOpen ? 'border-teal-200 bg-teal-50' : 'border-slate-200 bg-white hover:border-slate-300'}`}>
+                  <button
+                    onClick={() => setOpenFaq(isOpen ? null : i)}
+                    className="w-full flex items-center justify-between p-6 text-left"
+                  >
+                    <span className="text-sm font-bold text-slate-900 pr-4">{faq.q}</span>
+                    <div className={`h-6 w-6 rounded-full flex items-center justify-center flex-shrink-0 transition-all ${isOpen ? 'bg-teal-600 text-white rotate-180' : 'bg-slate-100 text-slate-500'}`}>
+                      <ChevronDown className="w-3.5 h-3.5" />
+                    </div>
+                  </button>
+                  {isOpen && (
+                    <div className="px-6 pb-6 text-sm text-slate-600 font-medium leading-relaxed border-t border-teal-100 pt-4">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FINAL CTA BANNER ─── */}
+      <section className="py-8 px-6 pb-24">
+        <div className="max-w-4xl mx-auto">
+          <div className="relative bg-gradient-to-br from-teal-700 via-teal-600 to-teal-500 rounded-3xl p-12 text-center overflow-hidden">
+            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-48 h-48 bg-black/10 rounded-full translate-y-1/3 -translate-x-1/4 pointer-events-none" />
+            <div className="relative z-10">
+              <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4 tracking-tight">
+                Ready to post smarter?
+              </h2>
+              <p className="text-teal-200 font-medium mb-8 max-w-lg mx-auto">
+                Join thousands of creators publishing to every platform simultaneously. Free to start, no credit card needed.
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <Link href="/register" className="inline-flex items-center space-x-2 px-8 py-3.5 rounded-2xl text-base font-bold text-teal-700 bg-white hover:bg-teal-50 shadow-lg transition-all">
+                  <span>Create free account</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+                <Link href="/login" className="inline-flex items-center space-x-2 px-8 py-3.5 rounded-2xl text-base font-semibold text-white border border-white/25 hover:bg-white/10 transition-all">
+                  <span>Sign in</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── FOOTER ─── */}
+      <footer className="border-t border-slate-100 bg-white py-14 px-6">
+        <div className="max-w-5xl mx-auto">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-8 mb-12">
+            {/* Brand */}
+            <div className="col-span-2 sm:col-span-2">
+              <Link href="/" className="flex items-center space-x-2 mb-4">
+                <div className="h-8 w-8 rounded-xl bg-teal-600 flex items-center justify-center">
+                  <Share2 className="h-4 w-4 text-white" />
+                </div>
+                <span className="text-base font-extrabold text-slate-900">AutoPost</span>
+              </Link>
+              <p className="text-xs text-slate-400 font-medium leading-relaxed max-w-xs">
+                The smarter way to distribute short-form video content across every social platform.
+              </p>
+              <div className="flex space-x-3 mt-5">
+                {['TikTok', 'IG', 'FB', 'YT'].map((s) => (
+                  <div key={s} className="h-8 w-8 rounded-xl bg-slate-100 text-slate-500 text-[9px] font-bold flex items-center justify-center hover:bg-slate-200 cursor-pointer transition-colors">
+                    {s}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Links */}
+            {[
+              { heading: 'Product', links: ['Features', 'Pricing', 'Changelog', 'Status'] },
+              { heading: 'Company', links: ['About', 'Blog', 'Careers', 'Contact'] },
+              { heading: 'Legal', links: ['Privacy Policy', 'Terms', 'Cookie Policy'] },
+            ].map((col) => (
+              <div key={col.heading}>
+                <div className="text-xs font-extrabold text-slate-900 uppercase tracking-widest mb-4">{col.heading}</div>
+                <ul className="space-y-2.5">
+                  {col.links.map((link) => (
+                    <li key={link}>
+                      <a href="#" className="text-xs font-medium text-slate-500 hover:text-teal-600 transition-colors">{link}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 font-medium">
+            <span>© 2026 AutoPost Inc. All rights reserved.</span>
+            <div className="flex items-center space-x-1 mt-2 sm:mt-0">
+              <div className="w-2 h-2 rounded-full bg-teal-500" />
+              <span>All systems operational</span>
+            </div>
           </div>
         </div>
       </footer>
