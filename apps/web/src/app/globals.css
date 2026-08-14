@@ -3,52 +3,111 @@
 @tailwind utilities;
 
 :root {
-  --background: 224 71% 4%;
-  --foreground: 213 31% 91%;
+  --background: 230 50% 98%;
+  --foreground: 224 71% 4%;
 }
 
 body {
-  background-color: #090d16;
-  color: #f1f5f9;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F5F7FE;
+  color: #0F172A;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   min-height: 100vh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-.glass-card {
-  background: rgba(17, 24, 39, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+/* Picktime Card Styling */
+.picktime-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04), 0 4px 12px -2px rgba(0, 0, 0, 0.02);
+  border-radius: 28px;
 }
 
-.glass-card-interactive {
-  background: rgba(19, 27, 46, 0.6);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+.picktime-card-hover {
+  background: #FFFFFF;
+  border: 1px solid rgba(226, 232, 240, 0.7);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.04);
+  border-radius: 28px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.glass-card-interactive:hover {
-  background: rgba(31, 41, 61, 0.8);
-  border-color: rgba(99, 102, 241, 0.4);
-  transform: translateY(-2px);
+.picktime-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(79, 70, 229, 0.08), 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+  border-color: rgba(99, 102, 241, 0.3);
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-button {
-  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+/* Buttons matching Picktime */
+.picktime-btn-primary {
+  background: #4F46E5;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 12px;
   transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.3);
 }
 
-.gradient-button:hover {
-  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-  box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+.picktime-btn-primary:hover {
+  background: #4338CA;
+  box-shadow: 0 6px 20px 0 rgba(79, 70, 229, 0.4);
+  transform: translateY(-1px);
+}
+
+.picktime-btn-secondary {
+  background: #ffffff;
+  color: #1e293b;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+.picktime-btn-secondary:hover {
+  background: #f8fafc;
+  border-color: #94a3b8;
+  color: #0f172a;
+}
+
+/* Bento Card Pastel Gradients from Picktime */
+.bento-card-blue {
+  background: linear-gradient(180deg, #EBF5FF 0%, #FFFFFF 65%);
+}
+
+.bento-card-purple {
+  background: linear-gradient(180deg, #F3E8FF 0%, #FFFFFF 65%);
+}
+
+.bento-card-peach {
+  background: linear-gradient(180deg, #FFE4E6 0%, #FFFFFF 65%);
+}
+
+.bento-card-indigo {
+  background: linear-gradient(180deg, #EEF2FF 0%, #FFFFFF 65%);
+}
+
+.bento-card-teal {
+  background: linear-gradient(180deg, #E6FFFA 0%, #FFFFFF 65%);
+}
+
+/* Floating animation */
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+@keyframes floatReverse {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(8px) rotate(-1deg); }
+}
+
+.animate-float-reverse {
+  animation: floatReverse 6s ease-in-out infinite;
 }
 
 /* Custom scrollbar */
@@ -58,14 +117,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #F5F7FE;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #94a3b8;
 }
